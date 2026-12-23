@@ -1,0 +1,21 @@
+[Unit]
+Description=Check Nori account and group without sending messages
+Requisite=nori-qq.service
+After=nori-qq.service
+JoinsNamespaceOf=nori-qq.service
+ConditionPathExists=/etc/nori-qq/members.json
+
+[Service]
+Type=oneshot
+User=noriqq
+SupplementaryGroups=nori-link
+WorkingDirectory=/var/lib/noriqq
+ExecStart=/usr/bin/python3 -B /opt/nori-qq/nori_access.py check
+TimeoutStartSec=120
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_UNIX
+InaccessiblePaths=-/var/lib/norimodel -/var/lib/nori-access -/etc/nori-qq/mail.env
+UMask=0077

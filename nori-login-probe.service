@@ -1,0 +1,29 @@
+[Unit]
+Description=Nori local QQ login status
+Requisite=nori-qq.service
+After=nori-qq.service
+JoinsNamespaceOf=nori-qq.service
+ConditionPathExists=/run/nori-qq/bus-address
+
+[Service]
+Type=oneshot
+User=noriqq
+Group=nori-link
+RuntimeDirectory=nori-login
+RuntimeDirectoryMode=0750
+RuntimeDirectoryPreserve=yes
+WorkingDirectory=/var/lib/noriqq
+ExecStart=/usr/bin/python3 -B /opt/nori-qq/nori_login.py
+TimeoutStartSec=40s
+LimitCORE=0
+UMask=0077
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+InaccessiblePaths=-/var/lib/norimodel -/var/lib/nori-access -/etc/nori-qq -/run/nori-model
+RestrictAddressFamilies=AF_UNIX
+MemoryLimit=70M
+CPUQuota=40%
+StandardError=null

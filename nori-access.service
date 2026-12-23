@@ -1,0 +1,40 @@
+[Unit]
+Description=Nori QQ group listener and authorization
+BindsTo=nori-qq.service
+Wants=nori-model.service
+After=nori-qq.service nori-model.service
+ConditionPathExists=/etc/nori-qq/members.json
+PartOf=nori-qq.service
+JoinsNamespaceOf=nori-qq.service
+
+[Service]
+Type=simple
+User=noriqq
+SupplementaryGroups=nori-link
+WorkingDirectory=/var/lib/noriqq
+ExecStart=/usr/bin/python3 -B /opt/nori-qq/nori_access.py watch
+StateDirectory=nori-access
+StateDirectoryMode=0700
+UMask=0077
+Restart=always
+RestartSec=20s
+RuntimeMaxSec=infinity
+LimitCORE=0
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+InaccessiblePaths=-/var/lib/norimodel -/etc/nori-qq/mail.env
+RestrictAddressFamilies=AF_UNIX
+TasksMax=24
+MemoryLimit=90M
+CPUQuota=40%
+StandardOutput=journal
+StandardError=null
+
+[Install]
+WantedBy=multi-user.target

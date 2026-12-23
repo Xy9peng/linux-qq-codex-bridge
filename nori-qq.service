@@ -1,0 +1,39 @@
+[Unit]
+Description=Nori isolated Linux QQ
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=/opt/nori-qq/QQ/qq
+
+[Service]
+User=noriqq
+WorkingDirectory=/var/lib/noriqq
+RuntimeDirectory=nori-qq
+RuntimeDirectoryMode=0700
+Environment=HOME=/var/lib/noriqq XDG_RUNTIME_DIR=/run/nori-qq XAUTHORITY=/run/nori-qq/Xauthority DISPLAY=:97 LANG=C.UTF-8
+Environment=GSETTINGS_BACKEND=memory
+ExecStart=/usr/bin/dbus-run-session -- /bin/bash /opt/nori-qq/screen.sh
+Restart=always
+RestartSec=20s
+RuntimeMaxSec=infinity
+TimeoutStopSec=15
+MemoryAccounting=yes
+MemoryLimit=700M
+CPUQuota=90%
+TasksMax=256
+LimitCORE=0
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ReadWritePaths=/var/lib/noriqq /run/nori-qq
+InaccessiblePaths=-/etc/nori-qq -/var/lib/norimodel -/run/dbus/system_bus_socket -/var/lib/nori-access
+StandardOutput=null
+StandardError=null
+
+[Install]
+WantedBy=multi-user.target

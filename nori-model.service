@@ -1,0 +1,30 @@
+[Unit]
+Description=Nori isolated text chat
+BindsTo=nori-qq.service
+PartOf=nori-qq.service
+After=nori-qq.service
+
+[Service]
+User=norimodel
+Group=nori-link
+RuntimeDirectory=nori-model
+RuntimeDirectoryMode=0750
+WorkingDirectory=/var/lib/norimodel
+Environment=PYTHONNOUSERSITE=1 TIKTOKEN_CACHE_DIR=/var/lib/norimodel/cache
+ExecStart=/opt/nori-qq/venv/bin/python -B /opt/nori-qq/nori_model.py
+Restart=always
+RestartSec=10s
+UMask=0077
+LimitCORE=0
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+InaccessiblePaths=-/etc/nori-qq -/var/lib/noriqq -/var/lib/nori-access
+ReadWritePaths=/var/lib/norimodel/.codex /var/lib/norimodel/lock
+CPUQuota=80%
+MemoryLimit=600M
+TasksMax=100
+RuntimeMaxSec=infinity
+StandardError=null

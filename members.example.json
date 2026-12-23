@@ -1,0 +1,9 @@
+{
+  "bot": "BOT_QQ",
+  "group": "GROUP_NUMBER",
+  "owner": "OWNER_QQ",
+  "personal": {
+    "机器人群名片": "BOT_QQ",
+    "主人群名片": "OWNER_QQ"
+  }
+}

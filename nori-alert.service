@@ -1,0 +1,26 @@
+[Unit]
+Description=Nori QQ login alert via existing Gmail
+Wants=nori-login-probe.service
+After=nori-login-probe.service
+ConditionPathExists=/etc/nori-qq/mail.env
+ConditionPathExists=/run/nori-qq/bus-address
+
+[Service]
+Type=oneshot
+User=norimodel
+Group=nori-link
+StateDirectory=nori-alert
+StateDirectoryMode=0700
+EnvironmentFile=/etc/nori-qq/mail.env
+ExecStart=/usr/bin/python3 -B /opt/nori-qq/nori_alert.py
+TimeoutStartSec=80s
+MemoryLimit=70M
+LimitCORE=0
+UMask=0077
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+InaccessiblePaths=-/var/lib/norimodel -/var/lib/noriqq -/var/lib/nori-access -/etc/nori-qq -/run/nori-qq -/run/nori-model
+StandardError=null
