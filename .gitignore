@@ -1,6 +1,7 @@
 *
 !/.gitattributes
 !/.gitignore
+!/LICENSE
 !/README.md
 !/SECURITY.md
 !/check.sh
